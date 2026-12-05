@@ -15,12 +15,7 @@ struct SearchView: View {
         NavigationStack{
             List(viewModel.results) { track in
                 NavigationLink(value: track) {
-                    VStack(alignment: .leading){
-                        Text(track.name)
-                            .font(.headline)
-                        Text(track.artist)
-                            .foregroundStyle(.secondary)
-                    }
+                    TrackRowView(track: track)
                 }
             }
             .navigationTitle("Buscar música")

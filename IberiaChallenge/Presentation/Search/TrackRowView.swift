@@ -1,0 +1,26 @@
+//
+//  TrackRowView.swift
+//  IberiaChallenge
+//
+//  Created by Juan Francisco Sánchez López on 05/12/2026.
+//
+
+import SwiftUI
+
+struct TrackRowView: View {
+    
+    let track: Track
+    
+    var body: some View {
+        VStack(alignment: .leading){
+            Text(track.name)
+                .font(.headline)
+            Text(track.artist)
+                .foregroundStyle(.secondary)
+        }
+    }
+}
+
+#Preview {
+    TrackRowView(track: Track(id: 1, name: "Yellow", artist: "Coldplay", album: "Parachutes"))
+}
