@@ -11,25 +11,37 @@ import Foundation
 final class SearchViewModel {
     
     var query: String = ""
-    private(set) var results: [Track] = []
-    private let allTracks = [
-        Track(id: 1, name: "Reliquia", artist: "Rosalía", album: "Lux"),
-        Track(id: 2, name: "Yellow", artist: "Coldplay", album: "Parachutes"),
-        Track(id: 3, name: "Viva la Vida", artist: "Coldplay", album: "Viva La Vida"),
-    ]
     
-    init() {
-        results = allTracks
+    private(set) var results: [Track] = []
+    private(set) var isLoading: Bool = false
+    private(set) var errorMessage: String?
+    
+    private let repository: any SearchRepository
+    
+    init(repository: any SearchRepository) {
+        self.repository = repository
     }
     
     func search() {
-        guard !query.isEmpty else {
-            results = allTracks
+        let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !term.isEmpty else {
+            results = []
+            errorMessage = nil
             return
         }
-        results = allTracks.filter {
-            $0.name.localizedCaseInsensitiveContains(query) ||
-            $0.artist.localizedCaseInsensitiveContains(query)
+        Task {
+            isLoading = true
+            errorMessage = nil
+            do {
+                results = try await repository.searchTracks(query: term)
+            } catch let error as SearchError {
+                results = []
+                errorMessage = error.message
+            } catch {
+                results = []
+                errorMessage = "Ha ocurrido un error inesperado"
+            }
+            isLoading = false
         }
     }
     

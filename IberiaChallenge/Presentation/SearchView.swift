@@ -9,7 +9,7 @@ import SwiftUI
 
 struct SearchView: View {
     
-    @State private var viewModel = SearchViewModel()
+    @Bindable var viewModel: SearchViewModel
     
     var body: some View {
         NavigationStack{
@@ -26,10 +26,19 @@ struct SearchView: View {
             .onChange(of: viewModel.query) {
                 viewModel.search()
             }
+            .overlay {
+                if viewModel.isLoading {
+                    LoadingStateView()
+                } else if let error = viewModel.errorMessage {
+                    ErrorStateView(message: error)
+                } else if viewModel.results.isEmpty {
+                    EmptyStateView()
+                }
+            }
         }
     }
 }
 
 #Preview {
-    SearchView()
+    SearchView(viewModel: SearchViewModel(repository: ItunesRepository()))
 }

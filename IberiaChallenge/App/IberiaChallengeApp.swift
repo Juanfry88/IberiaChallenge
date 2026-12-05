@@ -9,9 +9,12 @@ import SwiftUI
 
 @main
 struct IberiaChallengeApp: App {
+    
+    @State private var searchViewModel = SearchViewModel(repository: ItunesRepository())
+    
     var body: some Scene {
         WindowGroup {
-            SearchView()
+            SearchView(viewModel: searchViewModel)
         }
     }
 }

@@ -10,5 +10,5 @@ struct Track: Identifiable {
     let id: Int
     let name: String
     let artist: String
-    let album: String
+    let album: String?
 }
