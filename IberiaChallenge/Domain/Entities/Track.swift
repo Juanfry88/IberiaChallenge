@@ -6,7 +6,7 @@
 //
 import Foundation
 
-struct Track: Identifiable {
+struct Track: Identifiable, Hashable {
     let id: Int
     let name: String
     let artist: String

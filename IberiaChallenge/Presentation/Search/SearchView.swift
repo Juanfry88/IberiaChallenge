@@ -14,14 +14,19 @@ struct SearchView: View {
     var body: some View {
         NavigationStack{
             List(viewModel.results) { track in
-                VStack(alignment: .leading){
-                    Text(track.name)
-                        .font(.headline)
-                    Text(track.artist)
-                        .foregroundStyle(.secondary)
+                NavigationLink(value: track) {
+                    VStack(alignment: .leading){
+                        Text(track.name)
+                            .font(.headline)
+                        Text(track.artist)
+                            .foregroundStyle(.secondary)
+                    }
                 }
             }
             .navigationTitle("Buscar música")
+            .navigationDestination(for: Track.self) { track in
+                TrackDetailView(track: track)
+            }
             .searchable(text: $viewModel.query, prompt: "Canción o artista")
             .onChange(of: viewModel.query) {
                 viewModel.search()
