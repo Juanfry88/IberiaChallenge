@@ -12,15 +12,19 @@ struct TrackRowView: View {
     let track: Track
     
     var body: some View {
-        VStack(alignment: .leading){
-            Text(track.name)
-                .font(.headline)
-            Text(track.artist)
-                .foregroundStyle(.secondary)
+        HStack {
+            ArtworkView(url: track.artworkURL)
+                .frame(width: 80, height: 80)
+            VStack(alignment: .leading){
+                Text(track.name)
+                    .font(.headline)
+                Text(track.artist)
+                    .foregroundStyle(.secondary)
+            }
         }
     }
 }
 
 #Preview {
-    TrackRowView(track: Track(id: 1, name: "Yellow", artist: "Coldplay", album: "Parachutes"))
+    TrackRowView(track: Track(id: 1, name: "Yellow", artist: "Coldplay", album: "Parachutes", artworkURL: nil))
 }

@@ -13,10 +13,15 @@ struct TrackDetailView: View {
     
     var body: some View {
         List {
-            LabeledContent("Título", value: track.name)
-            LabeledContent("Artista", value: track.artist)
-            if let album = track.album {
-                LabeledContent("Álbum", value: album)
+            Section{
+                ArtworkView(url: track.artworkURL)
+            }
+            Section {
+                LabeledContent("Título", value: track.name)
+                LabeledContent("Artista", value: track.artist)
+                if let album = track.album {
+                    LabeledContent("Álbum", value: album)
+                }
             }
         }
         .navigationTitle(track.name)
@@ -27,6 +32,6 @@ struct TrackDetailView: View {
 #Preview {
     
     NavigationStack{
-        TrackDetailView(track: Track(id: 1, name: "Yellow", artist: "Coldplay", album: "Parachutes"))
+        TrackDetailView(track: Track(id: 1, name: "Yellow", artist: "Coldplay", album: "Parachutes", artworkURL: nil))
     }
 }

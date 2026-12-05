@@ -11,4 +11,5 @@ struct Track: Identifiable, Hashable {
     let name: String
     let artist: String
     let album: String?
+    let artworkURL: URL?
 }
