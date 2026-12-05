@@ -17,29 +17,38 @@ final class SearchViewModel {
     private(set) var errorMessage: String?
     
     private let repository: any SearchRepository
+    private let debounce: Duration
+    @ObservationIgnored private var searchTask: Task<Void, Never>?
     
-    init(repository: any SearchRepository) {
+    init(repository: any SearchRepository, debounce: Duration = .milliseconds(300)) {
         self.repository = repository
+        self.debounce = debounce
     }
     
     func search() {
+        searchTask?.cancel()
+        
         let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !term.isEmpty else {
             results = []
             errorMessage = nil
+            isLoading = false
             return
         }
-        Task {
-            isLoading = true
-            errorMessage = nil
+        
+        results = []
+        errorMessage = nil
+        isLoading = true
+        
+        searchTask = Task {
             do {
-                results = try await repository.searchTracks(query: term)
-            } catch let error as SearchError {
-                results = []
-                errorMessage = error.message
+                try await Task.sleep(for: debounce)
+                let tracks = try await repository.searchTracks(query: term)
+                guard !Task.isCancelled else { return }
+                results = tracks
             } catch {
-                results = []
-                errorMessage = "Ha ocurrido un error inesperado"
+                guard !Task.isCancelled else { return }
+                errorMessage = (error as? SearchError)?.message ?? "Ha ocurrido un error inesperado"
             }
             isLoading = false
         }

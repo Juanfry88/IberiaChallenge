@@ -26,12 +26,15 @@ struct ItunesRepository: SearchRepository {
         ]
         
         guard let url = components.url else { throw SearchError.invalidResponse }
-        
+                
         let data: Data
         let response: URLResponse
         do {
             (data, response) = try await session.data(from: url)
-        } catch { throw SearchError.connectivity }
+        } catch {
+            if Task.isCancelled { throw CancellationError() }
+            throw SearchError.connectivity
+        }
         
         guard let httpResponse = response as? HTTPURLResponse else { throw SearchError.invalidResponse }
         guard (200..<300).contains(httpResponse.statusCode) else { throw SearchError.server }
