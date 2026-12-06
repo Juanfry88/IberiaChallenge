@@ -16,11 +16,12 @@ struct ItunesTrackDTO: Decodable {
     let artistName: String?
     let collectionName: String?
     let artworkUrl100: String?
+    let releaseDate: String?
 }
 
 extension ItunesTrackDTO {
     func toDomain() -> Track? {
         guard let trackId, let trackName, let artistName, let artworkUrl100 else { return nil }
-        return Track(id: trackId, name: trackName, artist: artistName, album: collectionName, artworkURL: URL(string: artworkUrl100))
+        return Track(id: trackId, name: trackName, artist: artistName, album: collectionName, artworkURL: URL(string: artworkUrl100), date: releaseDate.flatMap{ try? Date($0, strategy: .iso8601) })
     }
 }
