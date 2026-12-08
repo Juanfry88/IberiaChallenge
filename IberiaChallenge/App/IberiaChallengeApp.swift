@@ -10,7 +10,7 @@ import SwiftUI
 @main
 struct IberiaChallengeApp: App {
     
-    @State private var searchViewModel = SearchViewModel(repository: ItunesRepository())
+    @State private var searchViewModel = SearchViewModel(repository: CacheRepository(repository: ItunesRepository(), cache: SearchCache(timeToLive: 5 * 60)))
     
     var body: some Scene {
         WindowGroup {

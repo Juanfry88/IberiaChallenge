@@ -26,5 +26,7 @@ struct TrackRowView: View {
 }
 
 #Preview {
-    TrackRowView(track: Track(id: 1, name: "Yellow", artist: "Coldplay", album: "Parachutes", artworkURL: nil, date: .now))
+    List {
+        TrackRowView(track: Track(id: 1, name: "Yellow", artist: "Coldplay", album: "Parachutes", artworkURL: nil, date: .now))
+    }
 }
