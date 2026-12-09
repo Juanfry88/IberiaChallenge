@@ -53,6 +53,8 @@ En la app es la hora real, en los tests permite simular que pasa el tiempo sin t
 Hechos con Swift Testing. Se lanzan con ⌘U.
 
 - **Domain** (`SearchTracksUseCaseTests`): el caso de uso con un repositorio mock que guarda las búsquedas que recibe. Comprueba que devuelve las canciones del repositorio, que quita los espacios del texto, que con un texto vacío no llama al repositorio y que los errores llegan tal cual.
+- **Data** (`SearchCacheTest`, `CacheRepositoryTest`): el cache con un reloj falso, para simular que pasa el tiempo sin esperar. Comprueba que una búsqueda repetida no llama a la red, que una entrada caducada se vuelve a pedir, que los errores no se guardan y que la clave no distingue mayúsculas ni espacios.
+- **Presentation** (`SearchViewModelTest`): el ViewModel con un caso de uso mock y sin debounce, para no esperar. Comprueba los estados de carga, resultados y error, que un texto vacío limpia la pantalla sin buscar y que, si se escribe rápido, solo se busca el último texto.
 
 ## Qué mejoraría con más tiempo
 - Distinguir en la interfaz entre "todavía no has buscado" y "no hay resultados".

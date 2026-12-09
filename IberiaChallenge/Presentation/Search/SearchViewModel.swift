@@ -18,7 +18,7 @@ final class SearchViewModel {
     
     private let searchTracks: any SearchTracksUseCase
     private let debounce: Duration
-    @ObservationIgnored private var searchTask: Task<Void, Never>?
+    @ObservationIgnored private(set) var searchTask: Task<Void, Never>?
     
     init(searchTracks: any SearchTracksUseCase, debounce: Duration = .milliseconds(300)) {
         self.searchTracks = searchTracks
