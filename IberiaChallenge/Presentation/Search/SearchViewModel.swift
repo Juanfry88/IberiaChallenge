@@ -16,12 +16,12 @@ final class SearchViewModel {
     private(set) var isLoading: Bool = false
     private(set) var errorMessage: String?
     
-    private let repository: any SearchRepository
+    private let searchTracks: any SearchTracksUseCase
     private let debounce: Duration
     @ObservationIgnored private var searchTask: Task<Void, Never>?
     
-    init(repository: any SearchRepository, debounce: Duration = .milliseconds(300)) {
-        self.repository = repository
+    init(searchTracks: any SearchTracksUseCase, debounce: Duration = .milliseconds(300)) {
+        self.searchTracks = searchTracks
         self.debounce = debounce
     }
     
@@ -43,7 +43,7 @@ final class SearchViewModel {
         searchTask = Task {
             do {
                 try await Task.sleep(for: debounce)
-                let tracks = try await repository.searchTracks(query: term)
+                let tracks = try await searchTracks.execute(query: term)
                 guard !Task.isCancelled else { return }
                 results = tracks
             } catch {

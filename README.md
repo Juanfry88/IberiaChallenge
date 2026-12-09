@@ -19,11 +19,11 @@ No hay dependencias externas.
 ## Arquitectura
 La app usa **MVVM** en la capa de presentación, y el código está separado en tres capas (Data, Domain y Presentation), cada una en su carpeta:
 
-- **Domain** (el modelo): `Track`, los errores (`SearchError`) y el protocolo `SearchRepository`. No depende de nada más.
+- **Domain** (el modelo): `Track`, los errores (`SearchError`), el protocolo `SearchRepository` y el caso de uso `SearchTracksUseCase`, que limpia el texto de búsqueda y no llama al repositorio si está vacío. No depende de nada más.
 - **Data**: todo lo relacionado con obtener los datos. `ItunesRepository` hace la petición, comprueba la respuesta y convierte los DTOs de la API en `Track`. Aquí también está el cache.
 - **Presentation**: las vistas SwiftUI (View) y `SearchViewModel` (ViewModel).
 
-El ViewModel recibe el repositorio por el `init` y solo conoce el protocolo de Domain, no la implementación. Las piezas se montan en `IberiaChallengeApp`, que es el único sitio que conoce todas las capas.
+El ViewModel recibe el caso de uso por el `init` y solo conoce su protocolo, no la implementación. Las piezas se montan en `IberiaChallengeApp`, que es el único sitio que conoce todas las capas: `ItunesRepository` → `CacheRepository` → `DefaultSearchTracksUseCase` → `SearchViewModel`.
 
 ## Cancelación
 La búsqueda se lanza en una `Task` que el ViewModel guarda. Cada vez que cambia el texto:
@@ -50,10 +50,9 @@ El cache recibe la hora actual como una función (`now`) en lugar de usar `Date(
 En la app es la hora real, en los tests permite simular que pasa el tiempo sin tener que esperar.
 
 ## Tests
-<!-- Ajustar cuando estén hechos -->
-- **Domain**: caso de uso con un repositorio mock.
-- **Data**: comportamiento del cache (uso del cache y caducidad), con un reloj falso.
-- **Presentation**: estados del ViewModel y cancelación.
+Hechos con Swift Testing. Se lanzan con ⌘U.
+
+- **Domain** (`SearchTracksUseCaseTests`): el caso de uso con un repositorio mock que guarda las búsquedas que recibe. Comprueba que devuelve las canciones del repositorio, que quita los espacios del texto, que con un texto vacío no llama al repositorio y que los errores llegan tal cual.
 
 ## Qué mejoraría con más tiempo
 - Distinguir en la interfaz entre "todavía no has buscado" y "no hay resultados".

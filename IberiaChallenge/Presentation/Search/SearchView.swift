@@ -40,5 +40,5 @@ struct SearchView: View {
 }
 
 #Preview {
-    SearchView(viewModel: SearchViewModel(repository: ItunesRepository()))
+    SearchView(viewModel: SearchViewModel(searchTracks: DefaultSearchTracksUseCase(repository: ItunesRepository())))
 }
