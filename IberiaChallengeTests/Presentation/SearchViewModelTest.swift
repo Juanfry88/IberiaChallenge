@@ -79,4 +79,32 @@ struct SearchViewModelTest {
         
         #expect(useCase.receivedQueries == ["col"])
     }
+    
+    @Test func lateResultFromCancelledSearchIsIgnored() async throws {
+        let oldTracks = [Track.stub(id: 1)]
+        let newTracks = [Track.stub(id: 2)]
+        var releaseOldSearch: CheckedContinuation<Void, Never>?
+        let useCase = SearchTracksUseCaseMock { query in
+            if query == "old" {
+                await withCheckedContinuation { releaseOldSearch = $0 }
+                return oldTracks
+            }
+            return newTracks
+        }
+        let sut = SearchViewModel(searchTracks: useCase, debounce: .zero)
+        
+        sut.query = "old"
+        sut.search()
+        let oldSearch = sut.searchTask
+        while releaseOldSearch == nil { await Task.yield() }
+        
+        sut.query = "new"
+        sut.search()
+        await sut.searchTask?.value
+        
+        releaseOldSearch?.resume()
+        await oldSearch?.value
+        
+        #expect(sut.results == newTracks)
+    }
 }

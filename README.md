@@ -54,7 +54,7 @@ Los unitarios están hechos con Swift Testing y el de UI con XCTest. Se lanzan c
 
 - **Domain** (`SearchTracksUseCaseTests`): el caso de uso con un repositorio mock que guarda las búsquedas que recibe. Comprueba que devuelve las canciones del repositorio, que quita los espacios del texto, que con un texto vacío no llama al repositorio y que los errores llegan tal cual.
 - **Data** (`SearchCacheTest`, `CacheRepositoryTest`): el cache con un reloj falso, para simular que pasa el tiempo sin esperar. Comprueba que una búsqueda repetida no llama a la red, que una entrada caducada se vuelve a pedir, que los errores no se guardan y que la clave no distingue mayúsculas ni espacios.
-- **Presentation** (`SearchViewModelTest`): el ViewModel con un caso de uso mock y sin debounce, para no esperar. Comprueba los estados de carga, resultados y error, que un texto vacío limpia la pantalla sin buscar y que, si se escribe rápido, solo se busca el último texto.
+- **Presentation** (`SearchViewModelTest`): el ViewModel con un caso de uso mock y sin debounce, para no esperar. Comprueba los estados de carga, resultados y error, que un texto vacío limpia la pantalla sin buscar y que, si se escribe rápido, solo se busca el último texto, y que el resultado de una búsqueda cancelada que llega tarde no se muestra.
 - **UI** (`IberiaChallengeUITests`): arranca la app y comprueba que se muestra la pantalla de búsqueda. No hace búsquedas reales para no depender de la red.
 
 ## Qué mejoraría con más tiempo
